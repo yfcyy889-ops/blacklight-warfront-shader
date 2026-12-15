@@ -23,7 +23,7 @@
 
 **安装步骤**：
 1. 从本仓库 `dist/`（或 Releases）下载 **`Blacklight-Warfront-Shader-R15-ClearDistance-WaterFix.zip`**，**不要解压**，直接放进游戏目录的 `shaderpacks/` 文件夹。
-2. *(可选 · 仅单人世界)* 如果想在红区看到随疫情动态变化的红雾与菌落尘柱，把 `dist/Blacklight-Warfront-Red-Zone-1.0.2.jar` 放进 `mods/`（多人联机或不装也能正常运行，光影会自动平滑回落到常规氛围）。
+2. *(可选 · 仅单人世界)* 如果想在红区看到随疫情动态变化的红雾与菌落尘柱，把 `dist/Blacklight-Warfront-Red-Zone-1.0.3.jar` 放进 `mods/`（已适配 NeoForge `21.1.244+` 与《黑光进化》`1.1-test.11` 至 `1.2.0` / 8.0；多人联机或不装也能正常运行，光影会自动平滑回落到常规氛围）。
 3. 进游戏打开 **选项 → 视频设置 → 光影包**，选中本光影即可。
 
 ### 3. 三档画质怎么选？
@@ -59,13 +59,13 @@ blacklight-warfront-shader/
 │   ├── composite*.{vsh,fsh} / final.{vsh,fsh}  # 体积雾、体积云、TAA、分时 Bloom、局部钳制锐化与色调映射
 │   ├── lib/                        # 核心公用库（sky / lighting / dh_surface / district_atmosphere / colony_dust / city_ground_border / settings）
 │   └── lang/{en_us,zh_cn}.lang     # Iris 光影选项中英双语本地化
-├── compat/red-zone/                # 可选客户端桥接 Mod 源码（Blacklight-Warfront-Red-Zone 1.0.2，纯 Java 21 + 2 组单测）
+├── compat/red-zone/                # 可选客户端桥接 Mod 源码（Blacklight-Warfront-Red-Zone 1.0.3，纯 Java 21 + 2 组单测）
 ├── tools/
 │   ├── audit_shaders.py            # 静态 GLSL / 属性 / 契约审计脚本
 │   └── package_shaderpack.py       # 确定性可复现 ZIP 打包器（固定时间戳 + SHA-256 sidecar）
 └── dist/
     ├── Blacklight-Warfront-Shader-R15-ClearDistance-WaterFix.zip  # 可直接装入 shaderpacks/ 的最新成品包
-    ├── Blacklight-Warfront-Red-Zone-1.0.2.jar                     # 可选红区桥接成品 JAR
+    ├── Blacklight-Warfront-Red-Zone-1.0.3.jar                     # 可选红区桥接成品 JAR（兼容黑光 8.0 / NeoForge 21.1.268）
     └── SHA256SUMS.txt              # 校验指纹清单
 ```
 
@@ -104,7 +104,7 @@ python tools/package_shaderpack.py --source-dir shaders --name Blacklight-Warfro
 
 ### 4. 验证范围与已知边界
 - **已验证**：
-  - 静态审计与 ZIP 完整性校验通过；
+  - 静态审计与 ZIP 完整性校验通过；`Blacklight-Warfront-Red-Zone-1.0.3.jar` 已针对最新封板《黑光进化 8.0》（`1.2.0.swarm.35`）+ NeoForge `21.1.268` + Iris `1.8.14-beta.1` 完成 Java 21 编译、`ZoneGridTest` / `IrisContractTest` 全绿及零 JPMS 分裂包校验；
   - 实机验证记录（Minecraft `1.21.1` / NeoForge `21.1.244` & `21.1.268` / Iris `1.8.14-beta.1` / Sodium `0.8.13` / 官方 DH `3.3.3` / `2560×1600@60`）：全部 GLSL 程序链接零报错、零 `GL Error`；实测覆盖福田哨卡/南营、夜间要塞照明弹、南港海岸（RD16→RD24 & DH 2 线程 6/6 命中）、`WaterFix` 水波开关/玻璃/远岸水厚误差 ≤ 0.53 格，以及黑光 8.0 东墙 24k 尸潮联调（Balanced 档零报错稳定运行）。
 - **明确未覆盖 / 边界**：
   - `Blacklight-Warfront-Red-Zone` 仅面向**单人内置服务器**设计，多人联机自动安全退回常规光影；

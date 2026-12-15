@@ -35,7 +35,7 @@ def main() -> int:
     parser.add_argument("--iris", type=Path, required=True, help="Path to Iris 1.8.14+ NeoForge 1.21.1 JAR")
     parser.add_argument("--libs-dir", type=Path, required=True, help="Directory containing NeoForge, GeckoLib, MixinExtras, and MC runtime JARs")
     parser.add_argument("--java-home", type=Path, default=None, help="Optional JDK 21 home (defaults to JAVA_HOME or PATH)")
-    parser.add_argument("--version", default="1.0.2", help="Output archive version tag")
+    parser.add_argument("--version", default="1.0.3", help="Output archive version tag")
     args = parser.parse_args()
 
     java_home = args.java_home or (Path(os.environ["JAVA_HOME"]) if os.environ.get("JAVA_HOME") else None)
