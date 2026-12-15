@@ -1,0 +1,153 @@
+# Blacklight: Warfront Shader v4.3.0 战区光影 — 简体中文菜单配置
+
+profile.PERFORMANCE=流畅战区 (Performance)
+profile.BALANCED=均衡 (Balanced)
+profile.CINEMATIC=影视 (Cinematic)
+
+profile.comment=流畅档使用 1024 阴影、二维云，关闭体素间接光、屏幕空间间接光和反射。均衡档启用彩色体素间接光、接触硬化阴影和体积云。影视档提高阴影分辨率和体积光采样。
+
+screen.LIGHTING_SHADOWS=光照、3D 体素 GI、PCSS 与 PBR
+screen.ATMOSPHERE_SKY=物理大气、双层 3D 云海与体积光
+screen.WATER_REFLECTIONS=折射水面、海岸泡沫、雨景与玻璃
+screen.POST_TACTICAL=防拖影 TAA、虐杀原形调色与清晰度
+
+option.shadowMapResolution=阴影分辨率
+option.shadowMapResolution.comment=分辨率越高，高楼与单位阴影越锐利，显存与性能开销相应提升。
+value.shadowMapResolution.1024=1024（极速）
+value.shadowMapResolution.2048=2048（均衡）
+value.shadowMapResolution.3072=3072（录片）
+value.shadowMapResolution.4096=4096（极致）
+
+option.shadowDistance=阴影与体积光距离
+option.shadowDistance.comment=实时日光/月光阴影及 3D 体积光雾的最大生效距离（格）。
+
+option.SHADOW_QUALITY=阴影柔和度
+option.SHADOW_QUALITY.comment=控制 PCF/PCSS 软阴影滤波采样精度。
+value.SHADOW_QUALITY.1=极速（4 采样）
+value.SHADOW_QUALITY.2=柔和（9 采样）
+value.SHADOW_QUALITY.3=影院（16 采样 Vogel）
+
+option.PCSS_SHADOWS=PCSS 接触硬化软阴影
+option.PCSS_SHADOWS.comment=物理近实远虚阴影：履带/脚底/灯柱根部投影紧实锐利，高楼顶与直升机悬停投影自然柔化散开。
+
+option.CLOUD_SHADOWS=动态城市云影
+option.CLOUD_SHADOWS.comment=将高空移动风暴云的阴影实时投影到福田大道、摩天楼群与航母甲板上。
+
+option.VOXEL_GI=真 3D 彩色体素全局光照 (Voxel GI)
+option.VOXEL_GI.comment=基于计算着色器的 64×48×64 世界空间彩色体素泛洪 GI，让路灯、黑光猩红感染菌核与战术控制台在墙角转弯处与建筑室内投射真实彩色间接光且绝不穿墙漏光。
+value.VOXEL_GI.0=关闭
+value.VOXEL_GI.1=均衡（2 跳 3D 体素）
+value.VOXEL_GI.2=影院（4 跳 3D 体素）
+
+option.VOXEL_SUN_BOUNCE=3D 体素阳光/天空二级反弹 (准 PTGI)
+option.VOXEL_SUN_BOUNCE.comment=将阳光直晒墙面与地面的次级反弹注入 3D 体素泛洪通道，让阴影下的写字楼大厅、高架桥底与深巷自然获得真实暖金黄昏与天光间接漫反射。
+
+option.VOXEL_LIGHT_SHADOWS=3D 体素近距光源定向遮挡影
+option.VOXEL_LIGHT_SHADOWS.comment=沿 3D 局部光照梯度执行 6 步硬件缓存体素射线遮挡检测，让建筑廊柱、混凝土路障与掩体背侧在街灯与猩红菌核下呈现立体软遮挡影。
+
+option.SSGI_QUALITY=时域彩色全局光照 (SSGI 战火染墙)
+option.SSGI_QUALITY.comment=半分辨率时域累积彩色全局光照，让爆炸火球、黑光红区感染核心、探照灯与阳光高楼真实照亮并染色周围建筑与街道。
+value.SSGI_QUALITY.0=关闭
+value.SSGI_QUALITY.1=均衡（4 射线时域降噪）
+value.SSGI_QUALITY.2=影院（6 射线时域降噪）
+
+option.SSAO_QUALITY=GTAO 环境光遮蔽与接触影
+option.SSAO_QUALITY.comment=屏幕空间环境光遮蔽与微距接触阴影，让坦克、士兵、路缘与建筑挑檐立体扎根地面。
+value.SSAO_QUALITY.0=关闭
+value.SSAO_QUALITY.1=均衡 GTAO
+value.SSAO_QUALITY.2=影院高精 GTAO
+
+option.AUTO_PBR_NORMALS=自动 PBR 表面凹凸质感
+option.AUTO_PBR_NORMALS.comment=无需外挂高分材质包，自动提取子方块微法线与 GGX 金属/混凝土物理高光。
+
+option.LABPBR_SUPPORT=LabPBR 1.3 外部材质包自动适配
+option.LABPBR_SUPPORT.comment=挂载 LabPBR 材质包时自动启用法线/高光/金属度/自发光贴图；未挂载时无缝回退自动 PBR。
+
+option.NIGHT_VISIBILITY=夜间战术可视度保底
+option.NIGHT_VISIBILITY.comment=保障黑夜环境下丧尸、士兵、掩体与地面战线始终清晰可辨，同时保留深蓝都市夜战氛围。
+
+option.ENTITY_RIM_LIGHT=单位战术轮廓光
+option.ENTITY_RIM_LIGHT.comment=在高楼阴影与夜战中为士兵、载具与感染体补充极克制的边缘轮廓光。
+value.ENTITY_RIM_LIGHT.0=关闭
+value.ENTITY_RIM_LIGHT.1=克制（推荐）
+value.ENTITY_RIM_LIGHT.2=强化（RTS 俯视优选）
+
+option.SKY_CLOUDS=3D 硬件纹理时域积雨云
+option.SKY_CLOUDS.comment=一次性烘焙 3D Perlin-Worley 纹理 + 半分辨率时域重投影球面体积云，建筑边缘零光晕且 GPU 性能飙升近 10 倍。
+value.SKY_CLOUDS.0=关闭
+value.SKY_CLOUDS.1=极速 2D 云
+value.SKY_CLOUDS.2=3D 时域积云（均衡）
+value.SKY_CLOUDS.3=3D 超精积雨云
+
+option.STORM_ANVIL_CLOUDS=雷暴锋面铁砧积雨云顶
+option.STORM_ANVIL_CLOUDS.comment=在风暴云团中生长高耸积雨云塔与高空铁砧云冠，并支持云体内部体积片状闪电脉冲。
+
+option.CIRRUS_CLOUDS=720m 高空冰晶卷云层
+option.CIRRUS_CLOUDS.comment=叠加第二层 720m 高空丝状卷云，在黄昏极低角度捕捉火烧云金边，在深夜反射微弱月辉。
+
+option.VOLUMETRIC_FOG=3D 阴影体积光雾与低空硝烟
+option.VOLUMETRIC_FOG.comment=基于阴影贴图光线步进的真 3D 丁达尔光束与街道低空薄雾，任意视角与 RTS 航拍均可见立体光柱。
+value.VOLUMETRIC_FOG.0=关闭
+value.VOLUMETRIC_FOG.1=均衡（10 步自适应）
+value.VOLUMETRIC_FOG.2=影院（20 步）
+
+option.GODRAYS_QUALITY=黄昏穿楼丁达尔光柱
+option.GODRAYS_QUALITY.comment=同时识别真实建筑与远景 CityMassing 暗剪影摩天楼，切出震撼穿楼夕阳金光束。
+value.GODRAYS_QUALITY.0=关闭
+value.GODRAYS_QUALITY.1=均衡
+value.GODRAYS_QUALITY.2=影院
+
+option.CRISIS_FOG_SYNC=同步黑光危机区大气
+option.CRISIS_FOG_SYNC.comment=随实际红区调整低空和远雾，并在已同步的感染源附近绘制局部尘雾。需要支持危机区域数据的客户端。
+
+option.REFLECTION_QUALITY=反射品质
+option.REFLECTION_QUALITY.comment=控制海面、雨天湿路与摩天楼玻璃幕墙的深度感知屏幕空间倒影精度。
+value.REFLECTION_QUALITY.0=仅天空解析反射（高帧）
+value.REFLECTION_QUALITY.1=均衡 SSR
+value.REFLECTION_QUALITY.2=影院 SSR
+
+option.WATER_WAVES=多向写实水波与浅水焦散
+option.WATER_WAVES.comment=福田河道与海港的 Gerstner 多向海浪法线、波峰日耀与浅海折射焦散。
+
+option.WATER_REFRACTION=水下真实 Snell 折射与深水吸收
+option.WATER_REFRACTION.comment=带严格深度防渗漏校验的真实水下光路折射与 Beer-Lambert 海水波长吸收。
+
+option.WATER_FOAM=海岸线与舰体动态浪花泡沫
+option.WATER_FOAM.comment=在浅水海岸、防波堤与航母水线边缘生成随波呼吸的细胞浪花白沫（受阴影自然压暗不发亮）。
+
+option.WET_ROADS_RAIN=雨天湿润路面与镜面水洼
+option.WET_ROADS_RAIN.comment=下雨时为都市柏油与混凝土路面生成自然暗湿质感与镜面水洼倒影。
+
+option.RAIN_RIPPLES=雨滴微尺涟漪波纹
+option.RAIN_RIPPLES.comment=降雨时在地面镜面水洼上生成细腻的物理雨滴波纹法线扰动。
+
+option.GLASS_REFLECTIONS=高楼玻璃幕墙反光
+option.GLASS_REFLECTIONS.comment=为现代摩天楼玻璃幕墙增加干净克制的天空与城市倒影。
+
+option.TAA_ENABLED=防拖影电影级 TAA 时域抗锯齿
+option.TAA_ENABLED.comment=基于运动矢量与 YCoCg 方差裁剪的时域抗锯齿，消除摩天楼锯齿并让体积云丝滑收敛，同时抑制弹道/单位残影。
+
+option.COLOR_GRADE_MODE=电影调色风格
+option.COLOR_GRADE_MODE.comment=切换整体画面电影调色基调。
+value.COLOR_GRADE_MODE.0=虐杀原形战区（默认）
+value.COLOR_GRADE_MODE.1=中性写实
+value.COLOR_GRADE_MODE.2=红区末日暗沉
+
+option.BLOOM_QUALITY=战火电影泛光 (Bloom)
+option.BLOOM_QUALITY.comment=仅作用于曳光弹、爆炸火球、探照灯、活体猩红菌脉与夜景灯光，绝不将普通墙面洗白。
+value.BLOOM_QUALITY.0=关闭
+value.BLOOM_QUALITY.1=轻量泛光
+value.BLOOM_QUALITY.2=均衡 Karis 防闪烁
+value.BLOOM_QUALITY.3=影院广域金字塔
+
+option.BLOOM_STRENGTH=泛光强度
+option.BLOOM_STRENGTH.comment=调节战火、探照灯与发光特效的光晕强度。
+
+option.ANAMORPHIC_FLARE=电影变形拉丝光斑
+option.ANAMORPHIC_FLARE.comment=仅对超高亮探照灯、爆炸火球与强光点触发克制的宽银幕横向拉丝光斑。
+
+option.TACTICAL_SHARPEN=战术微锐化 (CAS)
+option.TACTICAL_SHARPEN.comment=轻量对比度自适应锐化，抵消 TAA 轻微发软，让 RTS 俯视单位与 FLIR 无人机视野如刀锋般清晰。
+
+option.VIGNETTE_STRENGTH=屏幕暗角
+option.VIGNETTE_STRENGTH.comment=默认 0.0（关闭），保障实战与 RTS 四周视野完全通透。

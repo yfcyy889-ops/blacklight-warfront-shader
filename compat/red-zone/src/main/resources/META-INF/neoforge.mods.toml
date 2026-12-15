@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="warfront_red_zone"
+version="1.0.2"
+displayName="Blacklight Warfront Red Zone"
+description="Single-player, camera-local ecology uniforms for Warfront."
+
+[[mixins]]
+config="warfront-red-zone.mixins.json"
+
+[[dependencies.warfront_red_zone]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.244]"
+side="CLIENT"
+
+[[dependencies.warfront_red_zone]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="CLIENT"
+
+[[dependencies.warfront_red_zone]]
+modId="blacklight"
+type="required"
+versionRange="[1.1-test.11.swarm.35]"
+side="CLIENT"
+
+[[dependencies.warfront_red_zone]]
+modId="iris"
+type="optional"
+versionRange="[1.8.14-beta.1+mc1.21.1]"
+side="CLIENT"

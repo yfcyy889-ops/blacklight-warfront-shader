@@ -1,0 +1,153 @@
+# Blacklight: Warfront Shader v4.3.0 Warfront — English Localization
+
+profile.PERFORMANCE=Performance
+profile.BALANCED=Balanced
+profile.CINEMATIC=Cinematic
+
+profile.comment=Performance uses 1024 shadows and 2D clouds with voxel GI, screen-space GI and reflections disabled. Balanced enables voxel GI, contact-hardening shadows and volumetric clouds. Cinematic increases shadow resolution and volumetric sampling.
+
+screen.LIGHTING_SHADOWS=Lighting, Voxel GI, PCSS & PBR
+screen.ATMOSPHERE_SKY=Physical Sky, Dual Clouds & Volumetrics
+screen.WATER_REFLECTIONS=Refracted Water, Foam, Rain & Glass
+screen.POST_TACTICAL=TAA, Prototype Grade & Tactical Clarity
+
+option.shadowMapResolution=Shadow Resolution
+option.shadowMapResolution.comment=Higher resolution yields crisper skyscraper and unit shadows at higher VRAM/GPU cost.
+value.shadowMapResolution.1024=1024 (Fast)
+value.shadowMapResolution.2048=2048 (Balanced)
+value.shadowMapResolution.3072=3072 (Cinematic)
+value.shadowMapResolution.4096=4096 (Ultra)
+
+option.shadowDistance=Shadow Distance
+option.shadowDistance.comment=Maximum world distance (blocks) for real-time sun/moon shadows and 3D volumetric shafts.
+
+option.SHADOW_QUALITY=Shadow Softness
+option.SHADOW_QUALITY.comment=Controls PCF/PCSS shadow filter sample count.
+value.SHADOW_QUALITY.1=Fast (4-tap)
+value.SHADOW_QUALITY.2=Soft (9-tap)
+value.SHADOW_QUALITY.3=Cinema (16-tap Vogel)
+
+option.PCSS_SHADOWS=PCSS Contact-Hardening Shadows
+option.PCSS_SHADOWS.comment=Physically sharpens shadows near tank treads/boots/lamp bases while softening distant skyscraper and helicopter penumbras.
+
+option.CLOUD_SHADOWS=Dynamic Cloud Shadows
+option.CLOUD_SHADOWS.comment=Projects drifting overhead storm-cloud shadows onto Futian avenues, skyscrapers and harbor decks.
+
+option.VOXEL_GI=3D Colored Voxel Floodfill GI
+option.VOXEL_GI.comment=True 64x48x64 world-space compute shader floodfill GI so streetlamps, crimson Blacklight biomass cores and tactical consoles cast physical around-the-corner colored light indoors and down dark alleys without leaking through walls.
+value.VOXEL_GI.0=Off
+value.VOXEL_GI.1=Balanced (2-Hop 3D)
+value.VOXEL_GI.2=Cinematic (4-Hop 3D)
+
+option.VOXEL_SUN_BOUNCE=3D Voxel Sun/Sky Secondary Bounce
+option.VOXEL_SUN_BOUNCE.comment=Injects sunlit street and facade bounce into the 3D voxel floodfill volume for quasi-PTGI warm dusk & daylight illumination inside shadowed lobbies, underpasses and alleys.
+
+option.VOXEL_LIGHT_SHADOWS=3D Voxel Directional Light Shadows
+option.VOXEL_LIGHT_SHADOWS.comment=Traces near-range L1-cached voxel occlusion rays along the local 3D light gradient so pillars, barricades and corners cast soft directional shadows from streetlamps and biomass cores.
+
+option.SSGI_QUALITY=Temporal Colored SSGI (Warfire Bounce)
+option.SSGI_QUALITY.comment=Multi-bounce screen-space global illumination with temporal denoising so fireballs, crimson biomass, searchlights and sunlit facades dynamically illuminate nearby walls.
+value.SSGI_QUALITY.0=Off
+value.SSGI_QUALITY.1=Balanced (4-ray Temporal)
+value.SSGI_QUALITY.2=Cinematic (6-ray Temporal)
+
+option.SSAO_QUALITY=GTAO & Contact Shadows
+option.SSAO_QUALITY.comment=Screen-space ambient occlusion and micro contact shadows grounding tanks, troops, curbs and ledges.
+value.SSAO_QUALITY.0=Off
+value.SSAO_QUALITY.1=Balanced GTAO
+value.SSAO_QUALITY.2=High Cinema GTAO
+
+option.AUTO_PBR_NORMALS=Auto-PBR Surface Relief
+option.AUTO_PBR_NORMALS.comment=Extracts subtle sub-block micro-normals and GGX metallic/concrete material shading without external resource packs.
+
+option.LABPBR_SUPPORT=LabPBR 1.3 Resource Pack Support
+option.LABPBR_SUPPORT.comment=Automatically reads external LabPBR _n/_s maps when a PBR texture pack is loaded, seamlessly falling back to Auto-PBR on vanilla textures.
+
+option.NIGHT_VISIBILITY=Night Combat Visibility
+option.NIGHT_VISIBILITY.comment=Minimum ambient lift at night so infected, soldiers, trenches and RTS units stay readable without washing out dark atmosphere.
+
+option.ENTITY_RIM_LIGHT=Tactical Silhouette Rim
+option.ENTITY_RIM_LIGHT.comment=Subtle view-edge rim light on soldiers, vehicles and infected inside deep urban shadows.
+value.ENTITY_RIM_LIGHT.0=Off
+value.ENTITY_RIM_LIGHT.1=Subtle (Recommended)
+value.ENTITY_RIM_LIGHT.2=Enhanced (RTS Focus)
+
+option.SKY_CLOUDS=3D Perlin-Worley Volumetric Clouds
+option.SKY_CLOUDS.comment=Hardware 3D-texture raymarched half-res temporal cumulus clouds with Beer-Powder silver linings, zero building edge halos and 10x faster GPU throughput.
+value.SKY_CLOUDS.0=Off
+value.SKY_CLOUDS.1=Fast 2D
+value.SKY_CLOUDS.2=3D Temporal (Balanced)
+value.SKY_CLOUDS.3=3D Ultra Cumulonimbus
+
+option.STORM_ANVIL_CLOUDS=Storm-Front Cumulonimbus Anvils
+option.STORM_ANVIL_CLOUDS.comment=Raises towering storm-front cumulonimbus thunderheads with spreading high-altitude anvil crowns and volumetric internal sheet-lightning pulses.
+
+option.CIRRUS_CLOUDS=720m High-Altitude Cirrus Veil
+option.CIRRUS_CLOUDS.comment=Adds a second 720m high-altitude ice-crystal cirrus layer catching late golden-hour sunbeams and midnight moonlight.
+
+option.VOLUMETRIC_FOG=3D Volumetric Light & Smog
+option.VOLUMETRIC_FOG.comment=True shadow-map raymarched 3D light shafts cutting through skyscrapers and street-level warzone haze from any angle.
+value.VOLUMETRIC_FOG.0=Off
+value.VOLUMETRIC_FOG.1=Balanced (10-step Adaptive)
+value.VOLUMETRIC_FOG.2=Cinematic (20-step)
+
+option.GODRAYS_QUALITY=Skyscraper Crepuscular Shafts
+option.GODRAYS_QUALITY.comment=Golden-hour radial sunbeams occluded by both real buildings and distant CityMassing skyscrapers.
+value.GODRAYS_QUALITY.0=Off
+value.GODRAYS_QUALITY.1=Balanced
+value.GODRAYS_QUALITY.2=Cinematic
+
+option.CRISIS_FOG_SYNC=Sync Crisis Zone Atmosphere
+option.CRISIS_FOG_SYNC.comment=Uses the current red district for low sky and distance haze, and live infection sites for local dust. Requires a client supplying district data.
+
+option.REFLECTION_QUALITY=Reflection Quality
+option.REFLECTION_QUALITY.comment=Controls depth-aware screen-space reflections on harbor water, rain-wet asphalt and skyscraper glass.
+value.REFLECTION_QUALITY.0=Fast Sky Only
+value.REFLECTION_QUALITY.1=Balanced SSR
+value.REFLECTION_QUALITY.2=Cinematic SSR
+
+option.WATER_WAVES=Gerstner Water & Caustics
+option.WATER_WAVES.comment=Multi-directional coastal swell normals, specular glints and shallow underwater sunlight caustics.
+
+option.WATER_REFRACTION=Snell Underwater Refraction
+option.WATER_REFRACTION.comment=True depth-guarded Snell underwater distortion and wavelength-dependent Beer-Lambert coastal absorption.
+
+option.WATER_FOAM=Dynamic Shoreline & Hull Foam
+option.WATER_FOAM.comment=Animated cellular sea-foam along harbor seawalls, riverbanks and warship waterlines with realistic shadow damping.
+
+option.WET_ROADS_RAIN=Rain-Wet Asphalt Puddles
+option.WET_ROADS_RAIN.comment=Adds dark wet asphalt and crisp glossy mirror puddles to urban concrete and roads during rain.
+
+option.RAIN_RIPPLES=Animated Raindrop Ripples
+option.RAIN_RIPPLES.comment=Expanding fine-scale raindrop impact micro-ripples perturbing glossy wet street puddles during rainfall.
+
+option.GLASS_REFLECTIONS=Skyscraper Glass Sheen
+option.GLASS_REFLECTIONS.comment=Subtle Fresnel sky and skyline reflection on modern glass curtain walls.
+
+option.TAA_ENABLED=Anti-Ghosting TAA (Temporal AA)
+option.TAA_ENABLED.comment=Velocity-aware YCoCg variance-clipped temporal anti-aliasing converging skylines and 3D clouds into film silk with zero tracer ghosting.
+
+option.COLOR_GRADE_MODE=Color Grading Style
+option.COLOR_GRADE_MODE.comment=Overall cinematic color palette.
+value.COLOR_GRADE_MODE.0=Blacklight Prototype
+value.COLOR_GRADE_MODE.1=Neutral Realistic
+value.COLOR_GRADE_MODE.2=Red-Zone Apocalypse
+
+option.BLOOM_QUALITY=Cinematic Bloom
+option.BLOOM_QUALITY.comment=HDR glow strictly targeting tracers, explosions, searchlights, living red biomass and night beacons.
+value.BLOOM_QUALITY.0=Off
+value.BLOOM_QUALITY.1=Light
+value.BLOOM_QUALITY.2=Balanced Karis
+value.BLOOM_QUALITY.3=Cinematic Wide
+
+option.BLOOM_STRENGTH=Bloom Intensity
+option.BLOOM_STRENGTH.comment=Overall strength of combat firelight and emissive bloom.
+
+option.ANAMORPHIC_FLARE=Anamorphic Combat Flare
+option.ANAMORPHIC_FLARE.comment=Subtle horizontal cinema lens streak exclusively on extreme searchlights, explosions and fireballs.
+
+option.TACTICAL_SHARPEN=Tactical Sharpen (CAS)
+option.TACTICAL_SHARPEN.comment=Lightweight contrast-adaptive sharpening counteracting TAA softness for razor-sharp RTS overhead and FLIR drone readability.
+
+option.VIGNETTE_STRENGTH=Screen Vignette
+option.VIGNETTE_STRENGTH.comment=Default 0.0 (Off) to maximize combat and RTS peripheral clarity.
