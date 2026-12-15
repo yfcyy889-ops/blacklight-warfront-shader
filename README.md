@@ -1,10 +1,10 @@
 # Blacklight: Warfront Shader（《黑光进化》专属战区光影包）
 
-> **一句话看懂这是什么**：专为 Minecraft 1.21.1（NeoForge + Iris）的《黑光进化（Blacklight: Ascension）》从零打造的**末世战区专属光影包**——既能把现代都市、航母海港、夜间炮火与万级尸潮拉到电影级画质，又严格兼容黑光独有的高空 RTS、无人机热成像、远景天际线与 Distant Horizons 超远视距，不炸泛光、不吞界面、不闪屏。
+> 专为 Minecraft 1.21.1（NeoForge + Iris）的《黑光进化（Blacklight: Ascension）》从零打造的**末世战区专属光影包**——既能把现代都市、航母海港、夜间炮火与万级尸潮拉到电影级画质，又严格兼容黑光独有的高空 RTS、无人机热成像、远景天际线与 Distant Horizons 超远视距，不炸泛光、不吞界面、不闪屏。
 
 ---
 
-## 一、给玩家与主创的简明说明（人话版）
+## 一、光影特性与安装使用指南
 
 ### 1. 为什么专门做一套光影，而不是直接套通用光影？
 通用光影（写实/奇幻向）开进《黑光进化》的福田战场，通常会立刻遇到四个硬伤：
@@ -28,7 +28,7 @@
 
 ### 3. 三档画质怎么选？
 
-| 档位 | 适合场景 | 视觉取舍（大白话） |
+| 档位 | 适合场景 | 画面与性能取舍 |
 | :--- | :--- | :--- |
 | **Performance（流畅）** | 核显 / 笔记本 / 东墙万级尸潮大混战 | 1024 阴影 + 2D 云，关闭体积光与全局光照，优先保帧率 |
 | **Balanced（均衡 · 默认推荐）** | 主流独立显卡日常游玩与录屏 | 2048 柔化阴影 + 彩色体素全局光照 + 体积云 + 水面波纹与焦散，画质与帧率最佳平衡 |
@@ -41,9 +41,9 @@
 
 ---
 
-## 二、给开发者与 AI 审阅助手的技术规格（Technical Specification）
+## 二、渲染管线与技术规格（Technical Specification）
 
-> **AI Agent Quick Context**：本仓库为独立外部光影与可选客户端桥接仓库，**零修改《黑光进化》主 Mod 源码、存档或配置**。现行最新实测版本为 **`R15-ClearDistance-WaterFix`**（`84` 个 `shaders/` 文件，在 `v4.3.0` 基础上完整合入 Distant Horizons `dh_terrain`/`dh_water` 管线、红区 `district_atmosphere`/`colony_dust` 联动、24% 晴天远雾收敛以及 `WaterFix` 水面/玻璃/DH 视线水厚修订）。
+> **架构速览（Technical Summary）**：本仓库为独立外部光影与可选客户端桥接仓库，**零修改《黑光进化》主 Mod 源码、存档或配置**。现行最新实测版本为 **`R15-ClearDistance-WaterFix`**（`84` 个 `shaders/` 文件，在 `v4.3.0` 基础上完整合入 Distant Horizons `dh_terrain`/`dh_water` 管线、红区 `district_atmosphere`/`colony_dust` 联动、24% 晴天远雾收敛以及 `WaterFix` 水面/玻璃/DH 视线水厚修订）。
 
 ### 1. 仓库结构与职责边界
 
@@ -102,7 +102,7 @@ python tools/audit_shaders.py
 python tools/package_shaderpack.py --source-dir shaders --name Blacklight-Warfront-Shader-R15-ClearDistance-WaterFix.zip --force
 ```
 
-### 4. 已验证范围与已知边界（四层诚实披露）
+### 4. 验证范围与已知边界
 - **已验证**：
   - 静态审计与 ZIP 完整性校验通过；
   - 实机验证记录（Minecraft `1.21.1` / NeoForge `21.1.244` & `21.1.268` / Iris `1.8.14-beta.1` / Sodium `0.8.13` / 官方 DH `3.3.3` / `2560×1600@60`）：全部 GLSL 程序链接零报错、零 `GL Error`；实测覆盖福田哨卡/南营、夜间要塞照明弹、南港海岸（RD16→RD24 & DH 2 线程 6/6 命中）、`WaterFix` 水波开关/玻璃/远岸水厚误差 ≤ 0.53 格，以及黑光 8.0 东墙 24k 尸潮联调（Balanced 档零报错稳定运行）。
